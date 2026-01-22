@@ -1,49 +1,79 @@
 ﻿
 // src/components/SplashScreen.tsx
-import { Box, Stack, Typography, CircularProgress } from '@mui/material';
-import { useTranslation } from 'react-i18next';
-import { BRAND } from '../brand/brand';
+import { useMemo } from 'react';
 import './splash.css';
+import logoUrl from '../assets/Logo_Claim A4_RGB_Green.svg'; 
+
+type Variant = 'shimmer' | 'pulse' | 'dots' | 'auto';
+
+function pickVariantAuto(): Exclude<Variant, 'auto'> {
+    const VARIANTS: Exclude<Variant, 'auto'>[] = ['shimmer', 'pulse', 'dots'];
+    const KEY = 'splash_variant_index';
+    const cur = Number(localStorage.getItem(KEY) ?? -1);
+    const next = (isNaN(cur) ? -1 : cur) + 1;
+    const v = VARIANTS[next % VARIANTS.length];
+    localStorage.setItem(KEY, String(next % VARIANTS.length));
+    return v;
+}
 
 export default function SplashScreen({
-    lang = 'vi',
-    progress = undefined, // có thể truyền % nếu preload có tiến độ
-}: { lang?: 'vi' | 'en'; progress?: number }) {
-    const { t, i18n } = useTranslation();
-    const tagline =
-        lang === 'vi' || i18n.language === 'vi' ? BRAND.taglineVI : BRAND.taglineEN;
+    variant = 'auto',
+    title = 'Uniform Management',
+    subtitle = 'Đang khởi tạo…',
+}: {
+    variant?: Variant;
+    title?: string;
+    subtitle?: string;
+}) {
+    const envVariant = (import.meta as any).env?.VITE_SPLASH_VARIANT as Variant | undefined;
+    const v = useMemo<Exclude<Variant, 'auto'>>(() => {
+        const selected = envVariant ?? variant;
+        return selected === 'auto' ? pickVariantAuto() : selected;
+    }, [envVariant, variant]);
 
     return (
-        <Box className="splash-root" role="dialog" aria-label="Welcome screen">
-            <Box className="splash-float" />
-            <Stack className="splash-card" spacing={1.25} sx={{ minWidth: 260, maxWidth: 340 }}>
-                {BRAND.logoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                        src={BRAND.logoUrl}
-                        alt={`${BRAND.name} logo`}
-                        style={{ width: 72, height: 72, objectFit: 'contain', margin: '0 auto' }}
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+        <div className="splash-root" role="dialog" aria-label="Đang khởi tạo ứng dụng">
+            <div className="splash-float" />
+            <div className="splash-card">
+                {/* Logo breathing */}
+
+                <div className="splash-logo-wordmark breathing">
+                    <img src={logoUrl} alt="Company logo" loading="eager" decoding="async" />
+                </div>
+
+
+                <div className="splash-title">{title}</div>
+                <div className="splash-subtitle">{subtitle}</div>
+
+                {/* 3 kiểu progress */}
+                {v === 'shimmer' && (
+                    <div
+                        className="splash-progress splash-progress--shimmer"
+                        role="progressbar"
+                        aria-busy="true"
+                        aria-label="Đang tải"
                     />
-                ) : null}
+                )}
 
-                <Typography variant="h6" fontWeight={800} sx={{ color: 'primary.main' }}>
-                    {BRAND.name}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                    {tagline}
-                </Typography>
+                {v === 'pulse' && (
+                    <div
+                        className="splash-progress splash-progress--pulse"
+                        role="progressbar"
+                        aria-busy="true"
+                        aria-label="Đang tải"
+                    >
+                        <div className="bar" />
+                    </div>
+                )}
 
-                <Stack alignItems="center" sx={{ pt: 1 }}>
-                    {typeof progress === 'number' ? (
-                        <Typography variant="caption" color="text.secondary">
-                            {Math.round(progress)}%
-                        </Typography>
-                    ) : (
-                        <CircularProgress size={24} sx={{ color: 'primary.main' }} />
-                    )}
-                </Stack>
-            </Stack>
-        </Box>
+                {v === 'dots' && (
+                    <div className="splash-dots" aria-busy="true" aria-label="Đang tải">
+                        <span className="splash-dot" />
+                        <span className="splash-dot" />
+                        <span className="splash-dot" />
+                    </div>
+                )}
+            </div>
+        </div>
     );
 }

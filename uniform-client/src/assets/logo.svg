@@ -1,0 +1,88 @@
+<svg
+  width="220"
+  height="32"
+  viewBox="0 0 220 32"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Billing Cost logo"
+>
+	<!-- ===== Icon (original, not B. Braun) ===== -->
+	<g transform="translate(0,0)">
+		<!-- Outer rounded square -->
+		<rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8"
+			  fill="#E9F7F2" stroke="#00A97A" stroke-width="1.5"/>
+
+		<!-- Abstract double-B monogram (original) -->
+		<!-- Left B -->
+		<path
+		  d="M9 8.2c0-1.2.9-2.2 2.1-2.2h3.6c2.3 0 4.1 1.4 4.1 3.5 0 1.1-.5 2.1-1.4 2.7 1.2.5 2 1.6 2 3 0 2.4-2 4-4.8 4H11.1C9.9 22.2 9 21.2 9 20V8.2z"
+		  fill="#00A97A"
+		  opacity="0.95"
+    />
+		<!-- Carve holes to make it look like a B -->
+		<path
+		  d="M12 9h2.5c1 0 1.8.6 1.8 1.5S15.5 12 14.5 12H12V9z
+         M12 14h2.8c1.1 0 2 .7 2 1.7s-.9 1.8-2 1.8H12V14z"
+		  fill="#E9F7F2"
+    />
+
+		<!-- Right B (offset, slightly darker) -->
+		<g transform="translate(10.5,0)">
+			<path
+			  d="M9 8.2c0-1.2.9-2.2 2.1-2.2h3.6c2.3 0 4.1 1.4 4.1 3.5 0 1.1-.5 2.1-1.4 2.7 1.2.5 2 1.6 2 3 0 2.4-2 4-4.8 4H11.1C9.9 22.2 9 21.2 9 20V8.2z"
+			  fill="#008A64"
+			  opacity="0.95"
+      />
+			<path
+			  d="M12 9h2.5c1 0 1.8.6 1.8 1.5S15.5 12 14.5 12H12V9z
+           M12 14h2.8c1.1 0 2 .7 2 1.7s-.9 1.8-2 1.8H12V14z"
+			  fill="#E9F7F2"
+      />
+		</g>
+
+		<!-- Small dot accent -->
+		<circle cx="24.2" cy="9.2" r="1.4" fill="#00A97A" opacity="0.9"/>
+	</g>
+
+	<!-- ===== Wordmark ===== -->
+	<g transform="translate(40,0)">
+		<!-- Text: Billing -->
+		<text
+		  x="0"
+		  y="21"
+		  font-family="Segoe UI, Inter, Arial, sans-serif"
+		  font-size="16"
+		  font-weight="700"
+		  fill="#212121"
+		  letter-spacing="0.2"
+    >
+			Billing
+		</text>
+
+		<!-- Text: Cost (highlight color) -->
+		<text
+		  x="64"
+		  y="21"
+		  font-family="Segoe UI, Inter, Arial, sans-serif"
+		  font-size="16"
+		  font-weight="700"
+		  fill="#00A97A"
+		  letter-spacing="0.2"
+    >
+			Cost
+		</text>
+
+		<!-- Small tagline (optional) -->
+		<text
+		  x="0"
+		  y="30"
+		  font-family="Segoe UI, Inter, Arial, sans-serif"
+		  font-size="8.5"
+		  font-weight="500"
+		  fill="#6B7280"
+    >
+			smart billing analytics
+		</text>
+	</g>
+</svg>
