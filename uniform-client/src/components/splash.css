@@ -1,25 +1,41 @@
 ﻿
 /* src/components/splash.css */
 :root {
-    --brand: #2e7d32; /* sẽ bị override từ theme nếu muốn */
+    --brand: #2e7d32;
+    --brand-2: #2bb673;
+    --ink-1: #0b3d2d;
+    --ink-2: #2f5e50;
+    --card-bg: rgba(255,255,255,0.82);
+    --card-bd: rgba(46,125,50,0.14);
 }
 
 .splash-root {
     position: fixed;
     inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(1200px 600px at 20% -10%, rgba(46,125,50,0.35), transparent), radial-gradient(900px 500px at 120% 20%, rgba(0,150,136,0.25), transparent), linear-gradient(180deg, #f7fff9, #ffffff);
-    z-index: 1300; /* trên hết */
+    display: grid;
+    place-items: center;
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(46,125,50,.28), transparent), radial-gradient(900px 500px at 120% 20%, rgba(0,150,136,.22), transparent), linear-gradient(180deg, #f7fff9, #ffffff);
+    z-index: 1300;
+    animation: bg-pan 18s ease-in-out infinite alternate;
+}
+
+@keyframes bg-pan {
+    0% {
+        background-position: 0 0, 0 0, 0 0;
+    }
+
+    100% {
+        background-position: -2% -1%, 1% 2%, 0 0;
+    }
 }
 
 .splash-float {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: radial-gradient(8px 8px at 20% 40%, rgba(46,125,50,0.18), transparent), radial-gradient(6px 6px at 70% 20%, rgba(0,150,136,0.18), transparent), radial-gradient(5px 5px at 40% 80%, rgba(46,125,50,0.1), transparent);
-    animation: drift 12s ease-in-out infinite;
+    background-image: radial-gradient(8px 8px at 20% 40%, rgba(46,125,50,0.16), transparent), radial-gradient(6px 6px at 70% 20%, rgba(0,150,136,0.14), transparent), radial-gradient(5px 5px at 40% 80%, rgba(46,125,50,0.09), transparent);
+    animation: drift 14s ease-in-out infinite;
+    will-change: transform;
 }
 
 @keyframes drift {
@@ -28,26 +44,27 @@
     }
 
     50% {
-        transform: translateY(8px)
+        transform: translateY(10px)
     }
 }
 
-/* Logo fade-in + lift */
 .splash-card {
-    background: rgba(255,255,255,0.8);
+    background: var(--card-bg);
+    -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
-    border: 1px solid rgba(46,125,50,0.14);
-    border-radius: 16px;
+    border: 1px solid var(--card-bd);
+    border-radius: 18px;
     padding: 20px 24px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    box-shadow: 0 18px 36px rgba(0,0,0,.08);
+    width: min(92vw, 420px);
     text-align: center;
-    animation: liftIn .6s ease-out both;
+    animation: liftIn .7s ease-out both;
 }
 
 @keyframes liftIn {
     from {
         opacity: 0;
-        transform: translateY(8px) scale(0.98);
+        transform: translateY(10px) scale(.985);
     }
 
     to {
@@ -56,13 +73,216 @@
     }
 }
 
-/* Reduce motion respects */
+.splash-logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 10px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    box-shadow: 0 10px 24px rgba(43,182,115,.25);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+    .splash-logo.breathing {
+        animation: breathing 3s ease-in-out infinite;
+    }
+
+@keyframes breathing {
+    0%,100% {
+        transform: scale(1)
+    }
+
+    50% {
+        transform: scale(1.03)
+    }
+}
+
+.splash-title {
+    color: var(--ink-1);
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.25;
+    margin-top: 4px;
+}
+
+.splash-subtitle {
+    color: var(--ink-2);
+    font-size: 13px;
+    margin-top: 6px;
+    opacity: .9;
+}
+
+/* === Base progress area === */
+.splash-progress {
+    width: min(240px, 70%);
+    height: 6px;
+    margin: 16px auto 2px;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(46,125,50,.16);
+}
+
+/* 1) SHIMMER BAR */
+.splash-progress--shimmer::before,
+.splash-progress--shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(43,182,115,.18) 15%, rgba(43,182,115,.55) 45%, rgba(43,182,115,.18) 75%, transparent 100%);
+}
+
+.splash-progress--shimmer::before {
+    animation: indet 1.9s ease-in-out infinite;
+}
+
+.splash-progress--shimmer::after {
+    animation: indet 1.9s ease-in-out .7s infinite;
+    opacity: .75;
+}
+
+@keyframes indet {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    60% {
+        transform: translateX(45%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* 2) PULSE BAR (từ giữa ra hai phía) */
+.splash-progress--pulse .bar {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    box-shadow: 0 0 18px rgba(43,182,115,.28);
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translateX(-50%) scaleX(0);
+    }
+
+    50% {
+        transform: translateX(-50%) scaleX(1);
+    }
+
+    100% {
+        transform: translateX(-50%) scaleX(0);
+    }
+}
+
+/* 3) DOTS FADE (3 chấm) */
+.splash-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin: 14px auto 2px;
+}
+
+.splash-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(43,182,115,.6);
+    animation: dot 1.2s ease-in-out infinite;
+}
+
+    .splash-dot:nth-child(2) {
+        animation-delay: .15s;
+    }
+
+    .splash-dot:nth-child(3) {
+        animation-delay: .3s;
+    }
+
+@keyframes dot {
+    0%,80%,100% {
+        opacity: .3;
+        transform: translateY(0);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+/* Accessibility: giảm chuyển động */
 @media (prefers-reduced-motion: reduce) {
+    .splash-root {
+        animation: none;
+    }
+
     .splash-float {
         animation: none;
     }
 
     .splash-card {
+        animation: none;
+    }
+
+    .splash-logo.breathing {
+        animation: none;
+    }
+
+    .splash-progress--shimmer::before,
+    .splash-progress--shimmer::after {
+        animation: none;
+        transform: none;
+        background: rgba(43,182,115,.55);
+    }
+
+    .splash-progress--pulse .bar {
+        animation: none;
+        transform: translateX(-50%) scaleX(1);
+    }
+
+    .splash-dot {
+        animation: none;
+        opacity: .8;
+    }
+}
+
+/* wordmark ngang cho splash – thay thế ô logo vuông cũ */
+.splash-logo-wordmark {
+    width: min(220px, 72vw);
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,.10));
+}
+
+    .splash-logo-wordmark img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* dùng lại breathing nếu đã định nghĩa */
+    .splash-logo-wordmark.breathing {
+        animation: breathing 3s ease-in-out infinite;
+    }
+
+/* giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    .splash-logo-wordmark.breathing {
         animation: none;
     }
 }

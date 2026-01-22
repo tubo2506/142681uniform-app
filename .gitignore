@@ -1,29 +1,28 @@
 ﻿
-# --- Visual Studio / .NET build ---
+# 1) Tạo/ghi lại .gitignore tại GỐC repo
+@'
+# ===== Dotnet =====
+**/bin/
+**/obj/
 .vs/
-[Bb]in/
-[Oo]bj/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-TestResult*/
+
+# ===== Node / Vite (FE) =====
+node_modules/
+**/node_modules/
+dist/
+build/
+.vite/
+**/.vite/
+
+# FE env & logs
 *.log
+*.log.*
+.env
+.env.*.local
 
-# --- wwwroot (nếu có file build tự sinh) ---
-wwwroot/*
-!wwwroot/.gitkeep
-
-# --- Secrets / cấu hình nhạy cảm ---
-secrets.json
-appsettings.Development.json
-appsettings.Production.json
-# (Tuỳ bạn: có thể commit appsettings.json nhưng KHÔNG chứa secrets.
-# Cung cấp file mẫu để người khác tự điền:)
-!appsettings.Development.example.json
-!appsettings.Production.example.json
-
-# --- Hệ điều hành ---
+# OS / Editor
 .DS_Store
 Thumbs.db
-
+.vscode/
+.idea/
+'@ | Out-File -Encoding UTF8 .gitignore
