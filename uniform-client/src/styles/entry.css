@@ -1,0 +1,86 @@
+﻿
+.entry-bg {
+    background: radial-gradient(1200px 500px at 10% 10%, rgba(96,165,250,.18) 0%, transparent 60%), radial-gradient(900px 400px at 90% 20%, rgba(244,114,182,.18) 0%, transparent 60%), linear-gradient(180deg, rgba(255,255,255,.9), rgba(247,249,252,1));
+}
+
+@media (prefers-color-scheme: dark) {
+    .entry-bg {
+        background: radial-gradient(1200px 500px at 10% 10%, rgba(96,165,250,.2) 0%, transparent 60%), radial-gradient(900px 400px at 90% 20%, rgba(244,114,182,.16) 0%, transparent 60%), linear-gradient(180deg, #0b1220, #0b1220);
+    }
+}
+
+.float {
+    animation: float 6s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-6px)
+    }
+
+    100% {
+        transform: translateY(0)
+    }
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+    .hero h1, .hero h2 {
+        margin: 6px 0;
+    }
+
+    .hero p {
+        color: var(--muted);
+        margin: 0;
+    }
+
+.option-grid {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 960px) {
+    .two-col {
+        display: grid;
+        gap: 24px;
+        align-items: center;
+        grid-template-columns: minmax(0, 480px) minmax(0, 520px);
+    }
+
+    .illustration {
+        height: 380px;
+        border-radius: var(--radius);
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .illus-blob {
+        position: absolute;
+        filter: blur(40px);
+        opacity: .65;
+        width: 60%;
+        height: 60%;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, #60a5fa, #f472b6, #60a5fa);
+        animation: spin 22s linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg)
+        }
+    }
+}
